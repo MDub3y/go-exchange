@@ -22,7 +22,7 @@ const (
 type OpenOrder struct {
 	OrderId  string  `json:"orderId"`
 	Price    float64 `json:"price"`
-	Quantity string  `json:"quantity"`
+	Quantity float64 `json:"quantity"`
 	Side     string  `json:"side"`
 	UserId   string  `json:"userId"`
 }
