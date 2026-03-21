@@ -22,7 +22,8 @@ function ChartInner({ market }: TradingChartProps) {
   const [activeInterval, setActiveInterval] = useState<Interval>('1m')
   const chartContainerRef = useRef<HTMLDivElement>(null)
   const chartRef = useRef<ReturnType<typeof import('lightweight-charts')['createChart']> | null>(null)
-  const seriesRef = useRef<{ setData: (d: unknown) => void } | null>(null)
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const seriesRef = useRef<{ setData: (d: any) => void } | null>(null)
   // Keep klines in a ref so the chart init callback can read the latest value
   const klinesRef = useRef<Kline[]>([])
 
@@ -85,8 +86,9 @@ function ChartInner({ market }: TradingChartProps) {
       seriesRef.current = candleSeries
 
       // Apply any klines that loaded before the chart was ready
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       if (klinesRef.current.length > 0) {
-        candleSeries.setData(klinesRef.current)
+        candleSeries.setData(klinesRef.current as any)
       }
     })
 
