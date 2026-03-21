@@ -9,8 +9,8 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: 'Exchange | Trade',
-  description: 'Professional cryptocurrency exchange trading platform',
+  title: 'Backpack Exchange',
+  description: 'Professional cryptocurrency trading platform',
 }
 
 export default function RootLayout({
@@ -19,20 +19,20 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <meta name="color-scheme" content="dark" />
       </head>
-      <body className={`${inter.variable} min-h-screen bg-exchange-bg antialiased`}>
+      <body className={`${inter.variable} min-h-screen bg-[#0a0a0a] antialiased`}>
         {children}
         <Toaster
           theme="dark"
           position="bottom-right"
           toastOptions={{
             style: {
-              background: '#0e1015',
-              border: '1px solid #1a1d26',
-              color: '#e2e8f0',
+              background: '#1f1f1f',
+              border: '1px solid #374151',
+              color: '#ffffff',
             },
           }}
         />

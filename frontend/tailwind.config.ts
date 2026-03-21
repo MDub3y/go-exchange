@@ -2,70 +2,47 @@ import type { Config } from 'tailwindcss'
 
 const config: Config = {
   content: [
-    './app/**/*.{js,ts,jsx,tsx,mdx}',
+    './pages/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx,mdx}',
+    './app/**/*.{js,ts,jsx,tsx,mdx}',
     './hooks/**/*.{js,ts,jsx,tsx,mdx}',
     './lib/**/*.{js,ts,jsx,tsx,mdx}',
   ],
-  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        'exchange-bg': '#0a0b0f',
-        'exchange-panel': '#0e1015',
-        'exchange-border': '#1a1d26',
-        'exchange-card': '#141620',
-        buy: '#00c074',
-        'buy-dim': 'rgba(0,192,116,0.12)',
-        sell: '#f03960',
-        'sell-dim': 'rgba(240,57,96,0.12)',
-        'text-primary': '#e2e8f0',
-        'text-secondary': '#64748b',
-        'text-muted': '#374151',
-        accent: '#7c3aed',
-      },
-      fontFamily: {
-        mono: ['var(--font-mono)', 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', 'monospace'],
+        'exchange-bg': '#0a0a0a',
+        'exchange-surface': '#1f1f1f',
+        'exchange-input': '#1f2937',
+        'exchange-border': '#374151',
+        'exchange-border-2': '#4b5563',
+        'exchange-text': '#ffffff',
+        'exchange-text-secondary': '#d1d5db',
+        'exchange-text-tertiary': '#9ca3af',
+        'exchange-green': '#10b981',
+        'exchange-red': '#ef4444',
+        'exchange-blue': '#3b82f6',
       },
       keyframes: {
-        beam: {
-          '0%': { transform: 'translateX(-100%)' },
-          '100%': { transform: 'translateX(100%)' },
+        'fade-in': {
+          from: { opacity: '0', transform: 'translateY(20px)' },
+          to: { opacity: '1', transform: 'translateY(0)' },
         },
-        sparkle: {
-          '0%, 100%': { opacity: '0', transform: 'scale(0)' },
-          '50%': { opacity: '1', transform: 'scale(1)' },
+        'slide-in': {
+          from: { opacity: '0', transform: 'translateX(-20px)' },
+          to: { opacity: '1', transform: 'translateX(0)' },
         },
-        'flash-buy': {
-          '0%, 100%': { background: 'transparent' },
-          '50%': { background: 'rgba(0, 192, 116, 0.25)' },
-        },
-        'flash-sell': {
-          '0%, 100%': { background: 'transparent' },
-          '50%': { background: 'rgba(240, 57, 96, 0.25)' },
-        },
-        'ticker-up': {
-          '0%': { color: '#e2e8f0' },
-          '50%': { color: '#00c074' },
-          '100%': { color: '#e2e8f0' },
-        },
-        'ticker-down': {
-          '0%': { color: '#e2e8f0' },
-          '50%': { color: '#f03960' },
-          '100%': { color: '#e2e8f0' },
-        },
-        'border-beam': {
-          '100%': { 'offset-distance': '100%' },
+        'draw-line': {
+          from: { strokeDasharray: '100', strokeDashoffset: '100' },
+          to: { strokeDasharray: '100', strokeDashoffset: '0' },
         },
       },
       animation: {
-        beam: 'beam 2s linear infinite',
-        sparkle: 'sparkle 1.5s ease-in-out infinite',
-        'flash-buy': 'flash-buy 0.4s ease-in-out',
-        'flash-sell': 'flash-sell 0.4s ease-in-out',
-        'ticker-up': 'ticker-up 0.6s ease-in-out',
-        'ticker-down': 'ticker-down 0.6s ease-in-out',
-        'border-beam': 'border-beam 15s linear infinite',
+        'fade-in': 'fade-in 0.4s ease-out forwards',
+        'fade-in-delay': 'fade-in 0.4s ease-out 200ms forwards',
+        'fade-in-delay-2': 'fade-in 0.4s ease-out 400ms forwards',
+        'slide-in': 'slide-in 0.4s ease-out forwards',
+        'draw-line': 'draw-line 1s ease-out forwards',
       },
     },
   },

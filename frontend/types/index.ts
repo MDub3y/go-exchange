@@ -31,8 +31,8 @@ export interface Kline {
 
 export interface Order {
   orderId: string
-  price: string
-  quantity: string
+  price: number
+  quantity: number
   side: 'buy' | 'sell'
   userId: string
   filled?: number
