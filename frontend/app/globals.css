@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-mono: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: #0a0b0f;
+  color: #e2e8f0;
+  font-family: var(--font-geist-sans, system-ui, sans-serif);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0b0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1a1d26;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2a2d3e;
+}
+
+/* Number ticker animations */
+@keyframes flash-buy {
+  0%, 100% { background: transparent; }
+  50% { background: rgba(0, 192, 116, 0.25); }
+}
+
+@keyframes flash-sell {
+  0%, 100% { background: transparent; }
+  50% { background: rgba(240, 57, 96, 0.25); }
+}
+
+@keyframes ticker-up {
+  0% { color: #e2e8f0; }
+  50% { color: #00c074; }
+  100% { color: #e2e8f0; }
+}
+
+@keyframes ticker-down {
+  0% { color: #e2e8f0; }
+  50% { color: #f03960; }
+  100% { color: #e2e8f0; }
+}
+
+@keyframes border-beam {
+  100% { offset-distance: 100%; }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+/* Remove number input arrows */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type='number'] {
+  -moz-appearance: textfield;
+}

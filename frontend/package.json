@@ -1,0 +1,33 @@
+{
+  "name": "exchange-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbo",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "14.2.15",
+    "react": "^18",
+    "react-dom": "^18",
+    "framer-motion": "^11.1.9",
+    "lightweight-charts": "^4.2.0",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^2.3.0",
+    "sonner": "^1.5.0",
+    "zustand": "^4.5.2",
+    "@tabler/icons-react": "^3.5.0",
+    "class-variance-authority": "^0.7.0"
+  },
+  "devDependencies": {
+    "typescript": "^5",
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "tailwindcss": "^3.4.4",
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8"
+  }
+}
