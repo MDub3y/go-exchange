@@ -2,12 +2,15 @@ import { API_URL } from './constants'
 import type { Order, CreateOrderPayload, Kline } from '@/types'
 
 interface KlineResponse {
-  time: number
+  start: string   // ISO timestamp from API e.g. "2026-03-21T17:54:00+05:30"
+  end: string
   open: string | number
   high: string | number
   low: string | number
   close: string | number
   volume: string | number
+  quoteVolume: string | number
+  trades: number
 }
 
 async function fetchJSON<T>(url: string, options?: RequestInit): Promise<T> {

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useKlines } from '@/hooks/useKlines'
 import type { Interval } from '@/lib/constants'
+import type { Kline } from '@/types'
 
 interface TradingChartProps {
   market: string
@@ -21,9 +22,20 @@ function ChartInner({ market }: TradingChartProps) {
   const [activeInterval, setActiveInterval] = useState<Interval>('1m')
   const chartContainerRef = useRef<HTMLDivElement>(null)
   const chartRef = useRef<ReturnType<typeof import('lightweight-charts')['createChart']> | null>(null)
-  const seriesRef = useRef<unknown>(null)
+  const seriesRef = useRef<{ setData: (d: unknown) => void } | null>(null)
+  // Keep klines in a ref so the chart init callback can read the latest value
+  const klinesRef = useRef<Kline[]>([])
 
   const { klines, isLoading } = useKlines(market, activeInterval)
+
+  // Keep klinesRef in sync with state
+  useEffect(() => {
+    klinesRef.current = klines
+    // If series already initialized, push data immediately
+    if (seriesRef.current && klines.length > 0) {
+      seriesRef.current.setData(klines)
+    }
+  }, [klines])
 
   // Initialize chart
   useEffect(() => {
@@ -33,13 +45,13 @@ function ChartInner({ market }: TradingChartProps) {
 
     let chart: ReturnType<typeof import('lightweight-charts')['createChart']> | null = null
 
-    import('lightweight-charts').then(({ createChart }) => {
+    import('lightweight-charts').then(({ createChart, ColorType }) => {
       if (!chartContainerRef.current) return
 
       chart = createChart(chartContainerRef.current, {
         autoSize: true,
         layout: {
-          background: { color: '#0a0a0a' },
+          background: { type: ColorType.Solid, color: '#0a0a0a' },
           textColor: '#9ca3af',
         },
         grid: {
@@ -71,6 +83,11 @@ function ChartInner({ market }: TradingChartProps) {
 
       chartRef.current = chart
       seriesRef.current = candleSeries
+
+      // Apply any klines that loaded before the chart was ready
+      if (klinesRef.current.length > 0) {
+        candleSeries.setData(klinesRef.current)
+      }
     })
 
     return () => {
@@ -79,15 +96,6 @@ function ChartInner({ market }: TradingChartProps) {
       seriesRef.current = null
     }
   }, [activeTab])
-
-  // Update data when klines change
-  useEffect(() => {
-    if (!seriesRef.current || !klines.length) return
-    const series = seriesRef.current as {
-      setData: (data: unknown) => void
-    }
-    series.setData(klines)
-  }, [klines])
 
   return (
     <div className="flex flex-col h-full bg-[#0a0a0a]">

@@ -97,9 +97,9 @@ export default function OrderBook({ market }: OrderBookProps) {
           <div className="w-5 h-5 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
         </div>
       ) : (
-        <div className="flex-1 flex flex-col overflow-hidden min-h-0">
-          {/* Asks section (reversed — lowest at bottom) */}
-          <div className="flex-1 flex flex-col justify-end overflow-hidden">
+        <div className="flex flex-col overflow-hidden" style={{ height: 'calc(100% - 64px)' }}>
+          {/* Asks section — fills top half, lowest ask pinned to bottom */}
+          <div className="flex-1 flex flex-col justify-end overflow-hidden min-h-0">
             {displayAsks.map((ask, i) => (
               <BookRow key={`ask-${ask.price}-${i}`} level={ask} side="ask" maxTotal={maxAskTotal} />
             ))}
@@ -121,8 +121,8 @@ export default function OrderBook({ market }: OrderBookProps) {
             </span>
           </div>
 
-          {/* Bids section */}
-          <div className="flex-1 overflow-hidden">
+          {/* Bids section — fills bottom half */}
+          <div className="flex-1 overflow-hidden min-h-0">
             {displayBids.map((bid, i) => (
               <BookRow key={`bid-${bid.price}-${i}`} level={bid} side="bid" maxTotal={maxBidTotal} />
             ))}

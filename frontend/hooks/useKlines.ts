@@ -31,13 +31,14 @@ export function useKlines(market: string, interval: Interval): KlinesState {
   const fetchKlines = useCallback(async () => {
     setIsLoading(true)
     try {
-      const endTime = Date.now()
-      const startTime = endTime - getLookbackMs(interval)
+      // API expects Unix timestamps in seconds
+      const endTime = Math.floor(Date.now() / 1000)
+      const startTime = endTime - Math.floor(getLookbackMs(interval) / 1000)
 
       const raw = await api.getKlines(market, interval, startTime, endTime)
 
       const parsed: Kline[] = raw.map((r) => ({
-        time: typeof r.time === 'number' ? Math.floor(r.time / 1000) : Math.floor(Number(r.time) / 1000),
+        time: Math.floor(new Date(r.start).getTime() / 1000),
         open: Number(r.open),
         high: Number(r.high),
         low: Number(r.low),

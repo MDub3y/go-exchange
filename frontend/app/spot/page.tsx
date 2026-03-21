@@ -11,20 +11,40 @@ const MARKET = 'TATA_INR'
 export default function SpotPage() {
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white flex flex-col">
+      {/* Fixed navigation — takes no space in flow */}
       <Navigation />
+
+      {/* Spacer for fixed nav (h-14 = 56px) */}
+      <div className="h-14 flex-shrink-0" />
+
+      {/* Trading header — sits just below nav */}
       <TradingHeader market={MARKET} />
-      <div className="flex flex-1 h-[calc(100vh-116px)] overflow-hidden mt-14">
-        <div className="flex-1 flex flex-col min-w-0">
-          <TradingChart market={MARKET} />
-          <AccountTabs market={MARKET} />
+
+      {/* Main content — fills remaining viewport */}
+      {/* nav=56px + header=60px = 116px */}
+      <div className="flex overflow-hidden" style={{ height: 'calc(100vh - 116px)' }}>
+        {/* Chart + Account tabs */}
+        <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+          <div className="flex-1 min-h-0">
+            <TradingChart market={MARKET} />
+          </div>
+          <div className="flex-shrink-0 border-t border-gray-800" style={{ height: '192px' }}>
+            <AccountTabs market={MARKET} />
+          </div>
         </div>
-        <div className="w-72 border-l border-gray-800 flex-shrink-0">
+
+        {/* Order Book */}
+        <div className="w-72 border-l border-gray-800 flex-shrink-0 overflow-hidden">
           <OrderBook market={MARKET} />
         </div>
-        <div className="w-56 border-l border-gray-800 flex-shrink-0">
+
+        {/* Recent Trades */}
+        <div className="w-56 border-l border-gray-800 flex-shrink-0 overflow-hidden">
           <TradesList market={MARKET} />
         </div>
-        <div className="w-64 border-l border-gray-800 flex-shrink-0">
+
+        {/* Trading Panel */}
+        <div className="w-64 border-l border-gray-800 flex-shrink-0 overflow-y-auto">
           <TradingPanel market={MARKET} />
         </div>
       </div>
